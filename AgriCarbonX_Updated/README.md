@@ -519,9 +519,9 @@ Add screenshots of the actual running application in the `screenshots/` folder.
 
 ---
 
-## 👨‍💻 Developed As
+## 👨‍💻 Developed by
 
-**CDAC PG-DAC Java Full Stack Development Project**
+**PRAVEENKUMAR, Java Full Stack Development Project**
 
 **Project Name:** AgriCarbonX  
 **Category:** Agriculture Information Management System  
