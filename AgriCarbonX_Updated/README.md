@@ -487,7 +487,6 @@ Add screenshots of the actual running application in the `screenshots/` folder.
 
 ![Application Management](screenshots/application-management.png)
 
-*Replace these image paths with actual screenshots from the running application.*
 
 ---
 
