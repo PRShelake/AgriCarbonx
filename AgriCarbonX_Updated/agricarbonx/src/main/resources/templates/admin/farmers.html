@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Manage Farmers | AgriCarbonX</title>
+
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+	rel="stylesheet">
+
+<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+	<div class="app-shell">
+
+		<!-- Admin Sidebar -->
+		<div th:replace="~{fragments/admin-sidebar}"></div>
+
+		<main class="main-content">
+
+			<div
+				class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+				<h2>Manage Farmers</h2>
+				<a href="/admin/farmers/new" class="btn btn-green"><i
+					class="bi bi-person-plus"></i> Add Farmer</a>
+			</div>
+
+			<p class="text-muted">View and manage registered farmer accounts
+				in AgriCarbonX.</p>
+
+			<!-- Success Message -->
+			<div th:if="${success}"
+				class="alert alert-success alert-dismissible fade show" role="alert">
+
+				<span th:text="${success}"></span>
+
+				<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+			</div>
+
+			<div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+			<div class="card panel-card">
+
+				<div class="card-header bg-white">
+
+					<h5 class="mb-0">
+						<i class="bi bi-people"></i> Registered Farmers
+					</h5>
+
+				</div>
+
+				<div class="table-responsive">
+
+					<table class="table table-hover align-middle mb-0">
+
+						<thead>
+							<tr>
+								<th>ID</th>
+								<th>Farmer Name</th>
+								<th>Email</th>
+								<th>Contact</th>
+								<th>Role</th>
+								<th>Status</th>
+								<th>Actions</th>
+							</tr>
+						</thead>
+
+						<tbody>
+
+							<tr th:each="farmer : ${farmers}">
+
+								<td th:text="${farmer.id}"></td>
+
+								<td th:text="${farmer.fullName}"></td>
+
+								<td th:text="${farmer.email}"></td>
+
+								<td th:text="${farmer.phone}"></td>
+
+								<td th:text="${farmer.role}"></td>
+
+								<!-- Account Status -->
+								<td><span th:if="${farmer.active}" class="badge bg-success">
+										Active </span> <span th:unless="${farmer.active}"
+									class="badge bg-danger"> Inactive </span></td>
+
+								<!-- Activate / Deactivate -->
+								<td>
+									<div th:if="${farmer.role.name() == 'FARMER'}"
+										class="d-flex flex-wrap gap-1">
+										<a th:href="@{/admin/farmers/{id}/edit(id=${farmer.id})}"
+											class="btn btn-sm btn-outline-primary">Edit</a>
+										<form
+											th:action="@{/admin/farmers/{id}/delete(id=${farmer.id})}"
+											method="post"
+											onsubmit="return confirm('Delete this farmer only if they have no application history?')">
+											<input type="hidden" th:name="${_csrf.parameterName}"
+												th:value="${_csrf.token}">
+											<button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+										</form>
+									</div>
+
+									<form
+										th:if="${farmer.active and farmer.role.name() == 'FARMER'}"
+										th:action="@{/admin/farmers/{id}/deactivate(id=${farmer.id})}"
+										method="post">
+										<input type="hidden" th:name="${_csrf.parameterName}"
+											th:value="${_csrf.token}">
+										<button type="submit" class="btn btn-sm btn-danger"
+											onclick="return confirm('Deactivate this farmer account?')">
+
+											<i class="bi bi-person-x"></i> Deactivate
+
+										</button>
+
+									</form>
+
+									<form
+										th:if="${!farmer.active and farmer.role.name() == 'FARMER'}"
+										th:action="@{/admin/farmers/{id}/activate(id=${farmer.id})}"
+										method="post">
+										<input type="hidden" th:name="${_csrf.parameterName}"
+											th:value="${_csrf.token}">
+										<button type="submit" class="btn btn-sm btn-success"
+											onclick="return confirm('Activate this farmer account?')">
+
+											<i class="bi bi-person-check"></i> Activate
+
+										</button>
+
+									</form> <span th:if="${farmer.role.name() == 'ADMIN'}"
+									class="text-muted"> Protected </span>
+
+								</td>
+
+							</tr>
+
+							<tr th:if="${#lists.isEmpty(farmers)}">
+
+								<td colspan="7" class="text-center text-muted py-4">No
+									registered farmers found.</td>
+
+							</tr>
+
+						</tbody>
+
+					</table>
+
+				</div>
+
+			</div>
+
+			<div class="mt-3">
+
+				<a href="/admin/dashboard" class="btn btn-secondary"> <i
+					class="bi bi-arrow-left"></i> Back to Dashboard
+
+				</a>
+
+			</div>
+
+		</main>
+
+	</div>
+
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+<aside class="sidebar">
+	<div class="side-brand">AgriCarbonX</div>
+	<a href="/farmer/dashboard">Dashboard</a><a href="/farmer/calculator">Calculator
+		/ Apply</a><a href="/farmer/applications">My Applications</a><a
+		href="/farmer/payments">My Payments</a><a href="/farmer/profile">Profile</a>
+	<form method="post" action="/logout">
+		<input type="hidden" th:name="${_csrf.parameterName}"
+			th:value="${_csrf.token}">
+		<button>Logout</button>
+	</form>
+</aside>

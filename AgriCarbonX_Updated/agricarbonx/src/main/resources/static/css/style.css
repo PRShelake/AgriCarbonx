@@ -1,0 +1,307 @@
+/* AgriCarbonX main styles */
+:root {
+	--green: #1f6b3a;
+	--dark-green: #14502b;
+	--light: #f4f8f4;
+	--border: #dfe6df;
+	--text: #26332a
+}
+
+* {
+	box-sizing: border-box
+}
+
+body {
+	margin: 0;
+	background: var(--light);
+	color: var(--text);
+	font-family: Inter, Arial, sans-serif;
+	font-size: 15px
+}
+
+.brand {
+	font-weight: 750;
+	color: var(--green);
+	font-size: 23px
+}
+
+.btn-green {
+	background: var(--green);
+	border: 1px solid var(--green);
+	color: #fff
+}
+
+.btn-green:hover {
+	background: var(--dark-green);
+	color: #fff
+}
+
+.btn-outline-green {
+	border: 1px solid var(--green);
+	color: var(--green);
+	background: #fff
+}
+
+.btn-outline-green:hover {
+	background: var(--green);
+	color: #fff
+}
+
+.btn-green, .btn-outline-green {
+	width: 150px;
+	text-align: center;
+}
+
+.hero {
+	padding: 64px 0;
+	min-height: 410px
+}
+
+.hero h1 {
+	font-size: clamp(34px, 4vw, 50px);
+	font-weight: 750;
+	color: var(--dark-green);
+	max-width: 520px
+}
+
+.hero-img {
+	width: 100%;
+	height: 320px;
+	object-fit: cover;
+	border-radius: 7px
+}
+
+.eyebrow {
+	color: var(--green);
+	font-weight: 700;
+	letter-spacing: 1px;
+	font-size: 12px
+}
+
+.feature, .form-card, .panel-card, .stat-card {
+	background: #fff;
+	border: 1px solid var(--border);
+	border-radius: 7px;
+	box-shadow: none
+}
+
+.feature {
+	padding: 24px;
+	height: 100%;
+	text-align: left
+}
+
+.feature h5 {
+	color: var(--dark-green);
+	font-weight: 700
+}
+
+.banner {
+	background: var(--dark-green);
+	color: white;
+	text-align: center;
+	padding: 22px;
+	font-weight: 700;
+	border-radius: 6px
+}
+
+.footer {
+	background: #fff;
+	border-top: 1px solid var(--border);
+	color: #647067
+}
+
+.content-page {
+	padding-top: 48px;
+	padding-bottom: 60px
+}
+
+.narrow {
+	max-width: 680px;
+	margin-left: auto;
+	margin-right: auto
+}
+
+.form-card {
+	padding: 28px
+}
+
+.form-card label {
+	font-weight: 600;
+	font-size: 14px
+}
+
+.form-control, .form-select {
+	border-color: #d7dfd7;
+	border-radius: 5px;
+	min-height: 40px
+}
+
+.app-shell {
+	display: flex;
+	min-height: 100vh
+}
+
+.sidebar {
+	width: 235px;
+	flex-shrink: 0;
+	background: var(--dark-green);
+	padding: 22px 14px;
+	color: white;
+	display: flex;
+	flex-direction: column;
+	gap: 5px
+}
+
+.side-brand {
+	font-size: 22px;
+	font-weight: 750;
+	padding: 12px 10px 28px
+}
+
+.sidebar a, .sidebar button {
+	color: #edf5ee;
+	text-decoration: none;
+	padding: 12px;
+	border-radius: 5px;
+	display: block;
+	text-align: left;
+	background: transparent;
+	border: 0;
+	width: 100%;
+	font: inherit
+}
+
+.sidebar a:hover, .sidebar button:hover {
+	background: rgba(255, 255, 255, .13)
+}
+
+.main-content {
+	padding: 32px;
+	width: calc(100% - 235px);
+	overflow-x: hidden
+}
+
+.main-content h2 {
+	font-size: 25px;
+	font-weight: 700;
+	color: #203d29;
+	margin-bottom: 8px
+}
+
+.stat-card {
+	padding: 18px;
+	height: 100%
+}
+
+.stat-card small {
+	color: #647067
+}
+
+.stat-card h3 {
+	font-size: 24px;
+	font-weight: 700;
+	margin: 8px 0 0;
+	color: var(--dark-green)
+}
+
+.panel-card {
+	padding: 22px;
+	margin-bottom: 20px
+}
+
+.table {
+	font-size: 13px;
+	margin: 14px 0 0
+}
+
+.table thead th {
+	background: #f7f9f7;
+	color: #59665d;
+	font-weight: 650;
+	border-bottom: 1px solid var(--border);
+	white-space: nowrap
+}
+
+.table td {
+	border-color: #edf0ed;
+	vertical-align: middle
+}
+
+.status {
+	display: inline-block;
+	padding: 4px 9px;
+	border-radius: 4px;
+	font-size: 11px;
+	font-weight: 650;
+	background: #edf0ed
+}
+
+.status.pending {
+	background: #fff1ce;
+	color: #856000
+}
+
+.status.approved {
+	background: #e2f2e6;
+	color: #21683a
+}
+
+.status.rejected {
+	background: #fbe4e4;
+	color: #a32d2d
+}
+
+.estimate {
+	background: #eef7ee;
+	border: 1px solid #cfe2d0;
+	padding: 16px;
+	border-radius: 6px
+}
+
+.rate-input {
+	max-width: 140px
+}
+
+.search-row {
+	display: flex;
+	gap: 8px;
+	max-width: 500px
+}
+
+@media ( max-width :767px) {
+	.hero {
+		padding: 36px 12px
+	}
+	.hero-img {
+		height: 220px;
+		margin-top: 24px
+	}
+	.app-shell {
+		display: block
+	}
+	.sidebar {
+		width: 100%;
+		padding: 10px;
+		display: grid;
+		grid-template-columns: repeat(2, 1fr)
+	}
+	.side-brand {
+		grid-column: 1/-1;
+		padding: 6px
+	}
+	.sidebar a, .sidebar button {
+		padding: 9px;
+		font-size: 13px
+	}
+	.main-content {
+		width: 100%;
+		padding: 20px 14px
+	}
+	.form-card, .panel-card {
+		padding: 18px
+	}
+	.main-content h2 {
+		font-size: 22px
+	}
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgriCarbonX</title>
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+	rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+	<div class="app-shell">
+		<div th:replace="~{fragments/admin-sidebar}"></div>
+		<main class="main-content">
+			<div th:if="${success}" class="alert alert-success"
+				th:text="${success}"></div>
+			<h2>Find Farmer</h2>
+			<form method="get" action="/admin/find-farmer"
+				class="search-row mb-3">
+				<input class="form-control" name="name"
+					placeholder="Enter farmer name" th:value="${name}">
+				<button class="btn btn-green">Search</button>
+			</form>
+			<div class="card panel-card" th:each="u : ${farmers}">
+				<h5 th:text="${u.fullName}"></h5>
+				<p th:text="${u.email}"></p>
+				<p th:text="${u.phone}"></p>
+				<p>
+					<b>Aadhaar:</b> <span
+						th:text="${u.aadhaarNumber != null and u.aadhaarNumber.length()==12 ? 'XXXX XXXX '+u.aadhaarNumber.substring(8) : 'Not provided'}"></span>
+				</p>
+				<p th:text="${u.village+', '+u.district+', '+u.state}"></p>
+				<p th:if="${u.bankDetails != null}"
+					th:text="${u.bankDetails.bankName+' · UPI: '+u.bankDetails.upiId}"></p>
+			</div>
+		</main>
+	</div>
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
